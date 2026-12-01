@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="AAC Season's Greetings">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+    <title>Season's Greetings | East Visayan Academy - Adventist Academy-Cebu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        script: ['Great Vibes', 'cursive']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Deep Midnight Holiday Gradient with Cross-Browser Fallbacks */
+        .holiday-bg {
+            background-color: #090d16;
+            background-image: -webkit-radial-gradient(top, ellipse, #1e293b 0%, #0f172a 55%, #090d16 100%);
+            background-image: radial-gradient(ellipse at top, #1e293b 0%, #0f172a 55%, #090d16 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+        /* Frosted Glass Card with Vendor Prefix */
+        .glass-card {
+            background-color: rgba(15, 23, 42, 0.78);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        /* Universal 16:9 Responsive Video Wrapper (Safari, iOS, Chrome, Firefox, Edge) */
+        .video-responsive-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 fallback */
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+        @supports (aspect-ratio: 16 / 9) {
+            .video-responsive-wrapper {
+                padding-bottom: 0;
+            }
+        }
+        .video-responsive-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        /* Full-Screen Theater Fallback (works on iPhone, iPad, Android & Desktop) */
+        .video-wrapper-fullscreen {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            padding-bottom: 0 !important;
+            aspect-ratio: auto !important;
+            z-index: 99999 !important;
+            border-radius: 0 !important;
+            border: 0 !important;
+            margin: 0 !important;
+            background-color: #000 !important;
+        }
+        /* Hide all page content below/behind when in fullscreen so only the full screen shows */
+        body.is-video-fullscreen > *:not(main),
+        body.is-video-fullscreen main > *:not(#video-section),
+        body.is-video-fullscreen #video-section > *:not(#video-wrapper) {
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+        body.is-video-fullscreen {
+            overflow: hidden !important;
+            background: #000 !important;
+        }
+        /* Transparent End-Screen Overlay covering the replaying first song */
+        .transparent-end-overlay {
+            background: rgba(9, 13, 22, 0.36);
+            -webkit-backdrop-filter: blur(2px);
+            backdrop-filter: blur(2px);
+        }
+        /* Gold Shimmer Heading */
+        .gold-text {
+            color: #fbbf24;
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #fde047 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .ios-scroll {
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+</head>
+<body class="holiday-bg text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Animated Snowfall Canvas -->
+    <canvas id="snow-canvas" aria-hidden="true" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Global Floating Copy Toast (visible everywhere on mobile & desktop) -->
+    <div id="global-toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[10050] hidden items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900/95 border border-emerald-400/40 text-emerald-300 text-xs font-semibold shadow-2xl">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="global-toast-msg">Copied to clipboard!</span>
+    </div>
+
+    <!-- Main Page Container -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col items-center">
+        
+        <!-- Festive Holiday Header & Greetings -->
+        <header class="text-center mb-6 sm:mb-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-3">
+                <i class="fa-solid fa-star text-amber-400"></i>
+                <span>Merry Christmas &amp; Happy New Year</span>
+                <i class="fa-solid fa-star text-amber-400"></i>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight gold-text mb-2">
+                SEASON’S GREETINGS
+            </h1>
+
+            <p class="font-script text-2xl sm:text-4xl text-amber-100/95 mb-2">
+                Sharing Joy, Building Dreams!
+            </p>
+
+            <p class="text-xs sm:text-sm text-slate-300 tracking-wide">
+                From <strong class="text-white font-semibold">East Visayan Academy / Adventist Academy-Cebu</strong>
+            </p>
+        </header>
+
+        <!-- Embedded Video Showcase Card -->
+        <section id="video-section" class="w-full glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-6 shadow-2xl mb-8 sm:mb-10">
+            <!-- Responsive 16:9 Google Drive Video Embed Container -->
+            <div id="video-wrapper" class="video-responsive-wrapper rounded-xl sm:rounded-2xl bg-slate-950 border border-white/10 shadow-inner">
+                <iframe 
+                    id="holiday-video" 
+                    src="https://drive.google.com/file/d/1TZY0r_x3reMQzKZk4WdkDtU_Z1YGJm5U/preview" 
+                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture" 
+                    allowfullscreen
+                    webkitallowfullscreen
+                    mozallowfullscreen
+                    loading="lazy"
+                    title="East Visayan Academy / Adventist Academy-Cebu Season's Greetings Video"
+                ></iframe>
+
+                <!-- Compact Fullscreen Icon Docked Right Next to the Google Drive Control Pill (Bottom-Right) -->
+                <button
+                    id="corner-fullscreen-btn"
+                    type="button"
+                    onclick="toggleVideoFullscreen()"
+                    class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/80 hover:bg-black text-white border border-white/15 flex items-center justify-center shadow-lg transition-transform duration-150 active:scale-95 cursor-pointer touch-manipulation"
+                    title="Full Screen"
+                    aria-label="Toggle Full Screen"
+                >
+                    <i id="corner-fullscreen-icon" class="fa-solid fa-expand text-sm sm:text-base"></i>
+                </button>
+                <!-- Transparent End-Screen Overlay: Automatically switches after the song finishes while repeating the song -->
+                <div id="video-end-overlay" class="transparent-end-overlay hidden absolute inset-0 z-20 flex-col items-center justify-center p-3 sm:p-6 overflow-y-auto ios-scroll">
+                    <div class="w-full max-w-xl rounded-2xl bg-slate-950/55 backdrop-blur-md border border-amber-400/35 p-4 sm:p-6 text-center shadow-2xl my-auto">
+                        <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-gradient-to-br from-[#5B2B82] to-[#C8106E] flex items-center justify-center shadow-md shadow-fuchsia-950/50">
+                            <i class="fa-solid fa-hand-holding-heart text-base text-amber-300"></i>
+                        </div>
+
+                        <h2 class="font-serif text-lg sm:text-2xl font-bold text-white mb-1.5">
+                            Share the Gift of Love &amp; Education
+                        </h2>
+                        <p class="text-slate-100 text-xs sm:text-sm max-w-md mx-auto mb-3 leading-relaxed">
+                            As our closing crest appears, you can continue the spirit of giving by supporting the students and mission of <span class="text-white font-semibold">Adventist Academy-Cebu, Inc.</span> via <strong class="text-amber-300 font-semibold">EastWest Bank</strong> (PH &amp; US/International transfers welcome).
+                        </p>
+
+                        <!-- Quick Account Preview Pill -->
+                        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/75 border border-white/15 text-xs mb-3.5">
+                            <span class="text-slate-300">EastWest Bank:</span>
+                            <span class="text-white font-semibold">Adventist Academy-Cebu, Inc.</span>
+                            <span class="text-slate-400">&bull;</span>
+                            <span id="overlay-acc-num" class="font-mono font-bold text-amber-300 select-all">200061497632</span>
+                            <button
+                                type="button"
+                                onclick="copyText('overlay-acc-num', 'Account Number')"
+                                class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-[11px] font-medium text-white transition cursor-pointer"
+                                title="Copy EastWest Account Number"
+                            >
+                                Copy
+                            </button>
+                        </div>
+
+                        <!-- Bank & Sharing Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
+                            <button 
+                                type="button"
+                                onclick="openModal()"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-xl bg-gradient-to-r from-[#5B2B82] via-[#8E1D78] to-[#C8106E] hover:brightness-110 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md border border-fuchsia-400/35 transition cursor-pointer touch-manipulation"
+                            >
+                                <i class="fa-solid fa-paper-plane text-amber-300"></i>
+                                <span>Transfer from Your Bank / US Remittance</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="shareHolidayPage()"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/35 text-emerald-200 hover:text-white text-xs sm:text-sm font-semibold transition cursor-pointer touch-manipulation"
+                            >
+                                <i class="fa-solid fa-arrow-up-from-bracket text-emerald-300"></i>
+                                <span>Share Greeting</span>
+                            </button>
+                        </div>
+
+                        <div class="mt-3">
+                            <button
+                                type="button"
+                                onclick="hideEndOverlay()"
+                                class="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-medium transition cursor-pointer"
+                            >
+                                <i class="fa-solid fa-eye-slash"></i>
+                                <span>Hide Gift Prompt &amp; Watch Unobstructed</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Caption & Direct Link Bar -->
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+                <div>
+                    <h3 class="text-white font-semibold text-base sm:text-lg flex items-center gap-2">
+                        <span class="inline-block w-2 h-2 shrink-0 rounded-full bg-emerald-400"></span>
+                        <span>Sharing Joy, Building Dreams!</span>
+                    </h3>
+                    <p class="text-xs text-slate-400">Performed by <strong class="text-slate-200 font-medium">Harmonic Youth</strong> — Official Singing Group of Adventist Academy-Cebu</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button
+                        type="button"
+                        onclick="showEndOverlay(true)"
+                        class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg bg-[#5B2B82]/50 hover:bg-[#5B2B82]/75 border border-fuchsia-400/35 text-fuchsia-100 text-xs font-semibold transition cursor-pointer touch-manipulation"
+                        title="Switch to Share the Gift of Love & Education view"
+                    >
+                        <i class="fa-solid fa-hand-holding-heart text-amber-300"></i>
+                        <span>Share Gift View</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cross-Device Playback Notice -->
+            <div class="mt-3 pt-2.5 border-t border-white/10 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span>
+                    <i class="fa-solid fa-mobile-screen-button text-emerald-400 mr-1"></i>
+                    Compatible with iPhone, iPad, Mac, Android &amp; Windows. On Safari/iOS, if the embed asks to sign in or doesn't play, tap <strong class="text-slate-200">Open in Google Drive</strong>.
+                </span>
+                <a 
+                    href="https://drive.google.com/file/d/1TZY0r_x3reMQzKZk4WdkDtU_Z1YGJm5U/view?usp=sharing" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="text-amber-300/90 hover:text-amber-200 underline underline-offset-2 truncate max-w-full sm:max-w-[260px]"
+                >
+                    drive.google.com/file/d/1TZY0r_x3reMQzKZk4WdkDtU_Z1YGJm5U
+                </a>
+            </div>
+        </section>
+
+        <!-- Share the Gift of Love & Education Section (Below Video) -->
+        <section class="w-full max-w-2xl glass-card rounded-2xl p-5 sm:p-6 text-center shadow-xl border border-amber-400/20">
+            <div class="w-10 h-10 mx-auto mb-2.5 rounded-xl bg-gradient-to-br from-[#5B2B82] to-[#C8106E] flex items-center justify-center shadow-md shadow-fuchsia-950/50">
+                <i class="fa-solid fa-hand-holding-heart text-base text-amber-300"></i>
+            </div>
+
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-white mb-1.5">
+                Share the Gift of Love &amp; Education
+            </h2>
+            <p class="text-slate-300 text-xs sm:text-sm max-w-md mx-auto mb-3.5 leading-relaxed">
+                As the final notes fade, you can continue the spirit of giving by supporting the students and mission of <span class="text-white font-medium">Adventist Academy-Cebu, Inc.</span> via <strong class="text-amber-300 font-semibold">EastWest Bank</strong> (PH &amp; US/International transfers welcome).
+            </p>
+
+            <!-- Quick Account Preview Pill -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/75 border border-white/10 text-xs mb-3.5">
+                <span class="text-slate-400">EastWest Bank:</span>
+                <span class="text-white font-semibold">Adventist Academy-Cebu, Inc.</span>
+                <span class="text-slate-500">&bull;</span>
+                <span id="quick-acc-num" class="font-mono font-bold text-amber-300 select-all">200061497632</span>
+                <button
+                    type="button"
+                    onclick="copyText('quick-acc-num', 'Account Number')"
+                    class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[11px] font-medium text-slate-200 transition cursor-pointer"
+                    title="Copy EastWest Account Number"
+                >
+                    Copy
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                <button 
+                    id="open-bank-modal-btn"
+                    type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-xl bg-gradient-to-r from-[#5B2B82] via-[#8E1D78] to-[#C8106E] hover:brightness-110 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md shadow-fuchsia-950/60 border border-fuchsia-400/30 transition-all duration-200 cursor-pointer touch-manipulation"
+                >
+                    <i class="fa-solid fa-paper-plane text-amber-300"></i>
+                    <span>Transfer from Your Bank / US Remittance</span>
+                </button>
+
+                <button
+                    type="button"
+                    onclick="shareHolidayPage()"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 hover:text-emerald-100 text-xs sm:text-sm font-semibold transition cursor-pointer touch-manipulation"
+                    title="Share via AirDrop, iMessage, Messenger, or WhatsApp"
+                >
+                    <i class="fa-solid fa-arrow-up-from-bracket text-emerald-300"></i>
+                    <span>Share Greeting</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-xs text-slate-400 space-y-1">
+            <p class="text-slate-300 font-medium">East Visayan Academy / Adventist Academy-Cebu</p>
+            <p>Cebu, Philippines &bull; Wishing you peace, hope, and joy this Christmas season.</p>
+        </footer>
+    </main>
+
+    <!-- EastWest Bank Account Details & Personal Online Bank Transfer Modal -->
+    <div id="bank-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-[10010] hidden items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-sm overflow-y-auto ios-scroll">
+        <div class="relative w-full max-w-lg my-auto rounded-2xl sm:rounded-3xl bg-slate-900 border border-white/15 shadow-2xl overflow-hidden">
+            
+            <!-- EastWest Bank Branded Modal Header -->
+            <div class="bg-gradient-to-r from-[#5B2B82] via-[#8E1D78] to-[#C8106E] px-5 sm:px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 shrink-0 rounded-xl bg-white flex items-center justify-center shadow">
+                        <!-- Custom EastWest Diamond Emblem -->
+                        <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="16" y="2" width="19.8" height="19.8" rx="4" transform="rotate(45 16 2)" fill="#5B2B82"/>
+                            <path d="M16 2L27.2 13.2C28.8 14.8 28.8 17.2 27.2 18.8L16 30L4.8 18.8C3.2 17.2 3.2 14.8 4.8 13.2L16 2Z" fill="url(#ew_grad)"/>
+                            <path d="M16 9.5L22.5 16L16 22.5L9.5 16L16 9.5Z" fill="#FDB913"/>
+                            <defs>
+                                <linearGradient id="ew_grad" x1="4" y1="16" x2="28" y2="16" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#C8106E"/>
+                                    <stop offset="1" stop-color="#5B2B82"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 id="modal-title" class="text-white font-bold text-base sm:text-lg leading-tight tracking-tight">Transfer to AAC EastWest Bank</h3>
+                        <p class="text-fuchsia-100 text-xs">Send from any Philippine or US Bank / Remittance App</p>
+                    </div>
+                </div>
+                <button id="close-bank-modal-btn" type="button" class="w-10 h-10 rounded-full bg-black/25 hover:bg-black/45 text-white flex items-center justify-center transition cursor-pointer touch-manipulation" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 sm:p-6 space-y-4">
+                <!-- Step 1: Copy AAC EastWest Account Details -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Step 1: Copy AAC EastWest Account Details</span>
+                        <button 
+                            type="button" 
+                            onclick="copyAllDetails()"
+                            class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 text-xs font-medium transition cursor-pointer touch-manipulation"
+                        >
+                            <i class="fa-regular fa-copy mr-1"></i>Copy All Details
+                        </button>
+                    </div>
+
+                    <div class="rounded-2xl bg-slate-950/90 border border-white/10 p-3.5 sm:p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="block text-[11px] uppercase tracking-wider text-slate-400">Account Name</span>
+                                <span id="acc-name-text" class="text-white font-semibold text-sm sm:text-base break-words select-all">Adventist Academy-Cebu, Inc.</span>
+                            </div>
+                            <button type="button" onclick="copyText('acc-name-text', 'Account Name')" class="shrink-0 px-3 py-2 min-h-[36px] rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-slate-200 transition cursor-pointer touch-manipulation" title="Copy Account Name">
+                                <i class="fa-regular fa-copy mr-1"></i>Copy
+                            </button>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-2.5 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="block text-[11px] uppercase tracking-wider text-slate-400">Account Number (EastWest Bank)</span>
+                                <span id="acc-num-text" class="text-amber-300 font-mono font-bold text-base sm:text-lg tracking-wider select-all">200061497632</span>
+                            </div>
+                            <button type="button" onclick="copyText('acc-num-text', 'Account Number')" class="shrink-0 px-3 py-2 min-h-[36px] rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-slate-200 transition cursor-pointer touch-manipulation" title="Copy Account Number">
+                                <i class="fa-regular fa-copy mr-1"></i>Copy
+                            </button>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-2 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
+                            <span>Branch: <strong class="text-slate-200">Tabunok Branch, Cebu, PH</strong></span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <span>SWIFT / BIC: <strong id="acc-swift-text" class="text-amber-300 font-mono select-all">EWBCPHMM</strong></span>
+                                <button type="button" onclick="copyText('acc-swift-text', 'SWIFT Code')" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] text-slate-200 transition cursor-pointer" title="Copy SWIFT Code">
+                                    Copy
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Copy Notification Toast -->
+                <div id="copy-feedback" class="hidden items-center justify-center gap-2 py-2 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span id="copy-feedback-msg">Copied to clipboard!</span>
+                </div>
+
+                <!-- Step 2: Launch Personal Online Bank / E-Wallet (PH & US / International) -->
+                <div class="space-y-3">
+                    <div>
+                        <span class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-2">Step 2: Choose Your Bank or Transfer Service</span>
+                        
+                        <!-- US & International Remittance / US Banks -->
+                        <p class="text-[11px] font-semibold text-sky-300 mb-1.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-earth-americas"></i>
+                            <span>From the USA &amp; International (Direct to PH Bank):</span>
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
+                            <a href="https://wise.com/us/send-money/send-money-to-philippines" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-lime-950/70 hover:bg-lime-900/80 border border-lime-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>Wise</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-lime-300"></i>
+                            </a>
+                            <a href="https://www.remitly.com/us/en/philippines" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-sky-950/70 hover:bg-sky-900/80 border border-sky-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>Remitly</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-sky-300"></i>
+                            </a>
+                            <a href="https://www.westernunion.com/us/en/web/send-money/start" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-yellow-950/70 hover:bg-yellow-900/80 border border-yellow-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>Western Union</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-yellow-300"></i>
+                            </a>
+                            <a href="https://www.xoom.com/philippines/send-money" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-cyan-950/70 hover:bg-cyan-900/80 border border-cyan-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>Xoom (PayPal)</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-cyan-300"></i>
+                            </a>
+                            <a href="https://www.bankofamerica.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-rose-950/70 hover:bg-rose-900/80 border border-rose-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>Bank of America</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rose-300"></i>
+                            </a>
+                            <a href="https://www.chase.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-blue-950/70 hover:bg-blue-900/80 border border-blue-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>Chase Bank</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-blue-300"></i>
+                            </a>
+                            <a href="https://www.wellsfargo.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-red-950/70 hover:bg-red-900/80 border border-red-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>Wells Fargo</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-red-300"></i>
+                            </a>
+                            <a href="https://online.citi.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-sky-950/70 hover:bg-sky-900/80 border border-sky-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>Citibank US</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-sky-300"></i>
+                            </a>
+                            <a href="https://www.usbank.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-indigo-950/70 hover:bg-indigo-900/80 border border-indigo-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>U.S. Bank</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-indigo-300"></i>
+                            </a>
+                            <a href="https://www.capitalone.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>Capital One</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-300"></i>
+                            </a>
+                            <a href="https://www.pnc.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-amber-950/70 hover:bg-amber-900/80 border border-amber-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>PNC Bank</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-amber-300"></i>
+                            </a>
+                            <a href="https://www.td.com/us/en/personal-banking" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>TD Bank</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-emerald-300"></i>
+                            </a>
+                        </div>
+
+                        <!-- Philippine Banks -->
+                        <p class="text-[11px] font-semibold text-amber-200 mb-1.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <span>From the Philippines (InstaPay / PESONet):</span>
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <a href="https://online.bdo.com.ph/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-blue-950/70 hover:bg-blue-900/80 border border-blue-400/25 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>BDO Online</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-blue-300"></i>
+                            </a>
+                            <a href="https://online.bpi.com.ph/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-red-950/70 hover:bg-red-900/80 border border-red-400/25 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>BPI Online</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-red-300"></i>
+                            </a>
+                            <a href="https://online.unionbankph.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-orange-950/70 hover:bg-orange-900/80 border border-orange-400/25 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>UnionBank</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-orange-300"></i>
+                            </a>
+                            <a href="https://onlinebanking.metrobank.com.ph/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-indigo-950/70 hover:bg-indigo-900/80 border border-indigo-400/25 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>Metrobank</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-indigo-300"></i>
+                            </a>
+                            <a href="https://www.lbpiaccess.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-400/25 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>LandBank</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-emerald-300"></i>
+                            </a>
+                            <a href="https://www.eastwestbanker.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-purple-950/70 hover:bg-purple-900/80 border border-fuchsia-400/30 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>EastWest</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-fuchsia-300"></i>
+                            </a>
+                            <a href="https://online.rcbc.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-sky-950/70 hover:bg-sky-900/80 border border-sky-400/25 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>RCBC</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-sky-300"></i>
+                            </a>
+                            <a href="https://www.securitybank.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-teal-950/70 hover:bg-teal-900/80 border border-teal-400/25 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>Security Bank</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-teal-300"></i>
+                            </a>
+                            <a href="https://www.pnb.com.ph/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-blue-950/70 hover:bg-blue-900/80 border border-blue-400/25 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>PNB</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-blue-300"></i>
+                            </a>
+                            <a href="https://www.chinabank.ph/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-rose-950/70 hover:bg-rose-900/80 border border-rose-400/25 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>Chinabank</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rose-300"></i>
+                            </a>
+                            <a href="https://www.psbank.com.ph/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-indigo-950/70 hover:bg-indigo-900/80 border border-indigo-400/25 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>PSBank</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-indigo-300"></i>
+                            </a>
+                            <a href="https://www.dbp.ph/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl bg-cyan-950/70 hover:bg-cyan-900/80 border border-cyan-400/25 text-white text-xs font-semibold transition touch-manipulation">
+                                <span>DBP</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-cyan-300"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        <i class="fa-solid fa-circle-info text-sky-300 mr-1"></i>
+                        <strong class="text-slate-200">US Wire / Remittance Tip:</strong> Select <strong class="text-slate-200">Bank Deposit &rarr; Philippines &rarr; EastWest Bank</strong>, enter SWIFT <strong class="text-amber-300 font-mono">EWBCPHMM</strong> if requested, and paste the account details above. (In PH: works with <strong class="text-slate-200">GCash, Maya, SeaBank, GoTyme</strong>).
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex justify-end pt-1">
+                    <button 
+                        id="done-bank-modal-btn"
+                        type="button" 
+                        class="w-full sm:w-auto py-3 px-6 min-h-[44px] rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-medium text-sm transition cursor-pointer touch-manipulation"
+                    >
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Scripts: Snowfall Canvas, Fullscreen Theater, Opening Song & Universal Clipboard -->
+    <script>
+        // 1. Gentle Holiday Snowfall & Golden Sparkle Animation
+        (function initSnowfall() {
+            var canvas = document.getElementById('snow-canvas');
+            if (!canvas || !canvas.getContext) return;
+            var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReducedMotion) return;
+
+            var ctx = canvas.getContext('2d');
+            var width = 0;
+            var height = 0;
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+
+            var particles = [];
+            var particleCount = Math.min(75, Math.max(25, Math.floor(width / 16)));
+
+            for (var i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2.5 + 0.8,
+                    speedY: Math.random() * 0.75 + 0.25,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    opacity: Math.random() * 0.6 + 0.2,
+                    isGold: Math.random() > 0.82
+                });
+            }
+
+            var raf = window.requestAnimationFrame || function(cb) { return setTimeout(cb, 1000 / 60); };
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                for (var i = 0; i < particles.length; i++) {
+                    var p = particles[i];
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.isGold 
+                        ? 'rgba(251, 191, 36, ' + p.opacity + ')' 
+                        : 'rgba(255, 255, 255, ' + p.opacity + ')';
+                    ctx.fill();
+
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y > height) {
+                        p.y = -5;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x > width) p.x = 0;
+                    if (p.x < 0) p.x = width;
+                }
+                raf(draw);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('orientationchange', function() {
+                setTimeout(resizeCanvas, 150);
+            });
+
+            draw();
+        })();
+
+        // 2. EastWest Bank Modal Controls
+        var bankModal = document.getElementById('bank-modal');
+        var openModalBtn = document.getElementById('open-bank-modal-btn');
+        var closeModalBtn = document.getElementById('close-bank-modal-btn');
+        var doneModalBtn = document.getElementById('done-bank-modal-btn');
+
+        function openModal() {
+            bankModal.classList.remove('hidden');
+            bankModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            bankModal.classList.add('hidden');
+            bankModal.classList.remove('flex');
+            if (!document.body.classList.contains('is-video-fullscreen')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        if (openModalBtn) openModalBtn.addEventListener('click', openModal);
+        if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+        if (doneModalBtn) doneModalBtn.addEventListener('click', closeModal);
+
+        bankModal.addEventListener('click', function(e) {
+            if (e.target === bankModal) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (!bankModal.classList.contains('hidden')) {
+                    closeModal();
+                } else if (
+                    videoWrapper.classList.contains('video-wrapper-fullscreen') ||
+                    document.fullscreenElement ||
+                    document.webkitFullscreenElement
+                ) {
+                    exitTheaterMode();
+                }
+            }
+        });
+
+        // 3. Universal Video Full Screen Controller (Full Screen Only — Hides Items Below)
+        var videoWrapper = document.getElementById('video-wrapper');
+        var cornerFullscreenBtn = document.getElementById('corner-fullscreen-btn');
+        var cornerFullscreenIcon = document.getElementById('corner-fullscreen-icon');
+
+        function syncFullscreenUI(isFull) {
+            if (isFull) {
+                document.body.classList.add('is-video-fullscreen');
+                if (cornerFullscreenIcon) {
+                    cornerFullscreenIcon.classList.remove('fa-expand');
+                    cornerFullscreenIcon.classList.add('fa-compress');
+                }
+                if (cornerFullscreenBtn) {
+                    cornerFullscreenBtn.setAttribute('title', 'Exit Full Screen');
+                    cornerFullscreenBtn.setAttribute('aria-label', 'Exit Full Screen');
+                }
+            } else {
+                document.body.classList.remove('is-video-fullscreen');
+                if (cornerFullscreenIcon) {
+                    cornerFullscreenIcon.classList.remove('fa-compress');
+                    cornerFullscreenIcon.classList.add('fa-expand');
+                }
+                if (cornerFullscreenBtn) {
+                    cornerFullscreenBtn.setAttribute('title', 'Full Screen');
+                    cornerFullscreenBtn.setAttribute('aria-label', 'Full Screen');
+                }
+            }
+        }
+
+        function enterTheaterMode() {
+            videoWrapper.classList.add('video-wrapper-fullscreen');
+            syncFullscreenUI(true);
+        }
+
+        function exitTheaterMode() {
+            videoWrapper.classList.remove('video-wrapper-fullscreen');
+            syncFullscreenUI(false);
+            if (document.fullscreenElement || document.webkitFullscreenElement) {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+        }
+
+        function toggleVideoFullscreen() {
+            var isNativeFS = document.fullscreenElement || document.webkitFullscreenElement;
+            var isTheaterFS = videoWrapper.classList.contains('video-wrapper-fullscreen');
+
+            if (isNativeFS || isTheaterFS) {
+                exitTheaterMode();
+                return;
+            }
+
+            // Use the wrapper when the end-screen overlay is active, otherwise fullscreen the video element directly
+            var isOverlayOpen = videoEndOverlay && !videoEndOverlay.classList.contains('hidden');
+            var targetEl = isOverlayOpen ? videoWrapper : (holidayVideoIframe || videoWrapper);
+
+            if (targetEl.requestFullscreen) {
+                targetEl.requestFullscreen().then(function() {
+                    syncFullscreenUI(true);
+                }).catch(function() {
+                    enterTheaterMode();
+                });
+            } else if (targetEl.webkitRequestFullscreen) {
+                targetEl.webkitRequestFullscreen();
+                syncFullscreenUI(true);
+            } else {
+                enterTheaterMode();
+            }
+        }
+
+        document.addEventListener('fullscreenchange', function() {
+            var isFS = !!document.fullscreenElement;
+            if (!isFS && !videoWrapper.classList.contains('video-wrapper-fullscreen')) {
+                syncFullscreenUI(false);
+            } else if (isFS) {
+                syncFullscreenUI(true);
+            }
+        });
+        document.addEventListener('webkitfullscreenchange', function() {
+            var isFS = !!document.webkitFullscreenElement;
+            if (!isFS && !videoWrapper.classList.contains('video-wrapper-fullscreen')) {
+                syncFullscreenUI(false);
+            } else if (isFS) {
+                syncFullscreenUI(true);
+            }
+        });
+
+        // 4. Logo Appearance Trigger: Automatically switch to the transparent "Share the Gift of Love"
+        // view right when the closing Adventist Academy-Cebu logo appears (7:46 / 466 seconds)
+        // and repeat the opening song (0:00 - 2:42) continuously in the background
+        var holidayVideoIframe = document.getElementById('holiday-video');
+        var videoEndOverlay = document.getElementById('video-end-overlay');
+        var videoEndTimer = null;
+        var songLoopTimer = null;
+        var playbackTimerStarted = false;
+
+        // Closing Adventist Academy-Cebu logo appears at 7:46 (466 seconds)
+        var LOGO_APPEARANCE_MS = 466000;
+        // Opening song ("It's the Most Wonderful Time of the Year") duration is 2:42 (162 seconds)
+        var FIRST_SONG_DURATION_MS = 162000;
+        var BASE_VIDEO_EMBED_URL = 'https://drive.google.com/file/d/1TZY0r_x3reMQzKZk4WdkDtU_Z1YGJm5U/preview';
+
+        function playSongRepeatLoop() {
+            if (!holidayVideoIframe) return;
+            // Restart from 0:00 and repeat the opening song (0:00 - 2:42) continuously while Share Gift View is active
+            holidayVideoIframe.src = BASE_VIDEO_EMBED_URL + '?start=0&autoplay=1&t=' + Date.now();
+            if (songLoopTimer) clearInterval(songLoopTimer);
+            songLoopTimer = setInterval(function() {
+                if (videoEndOverlay && !videoEndOverlay.classList.contains('hidden')) {
+                    holidayVideoIframe.src = BASE_VIDEO_EMBED_URL + '?start=0&autoplay=1&t=' + Date.now();
+                } else {
+                    clearInterval(songLoopTimer);
+                    songLoopTimer = null;
+                }
+            }, FIRST_SONG_DURATION_MS);
+        }
+
+        function showEndOverlay(repeatSong) {
+            if (!videoEndOverlay) return;
+            videoEndOverlay.classList.remove('hidden');
+            videoEndOverlay.classList.add('flex');
+            if (repeatSong) {
+                playSongRepeatLoop();
+            }
+        }
+
+        function hideEndOverlay() {
+            if (!videoEndOverlay) return;
+            videoEndOverlay.classList.add('hidden');
+            videoEndOverlay.classList.remove('flex');
+            if (songLoopTimer) {
+                clearInterval(songLoopTimer);
+                songLoopTimer = null;
+            }
+            if (holidayVideoIframe) {
+                holidayVideoIframe.src = BASE_VIDEO_EMBED_URL + '?start=0&autoplay=1&t=' + Date.now();
+            }
+            scheduleLogoTriggerOverlay();
+        }
+
+        function scheduleLogoTriggerOverlay() {
+            if (videoEndTimer) clearTimeout(videoEndTimer);
+            videoEndTimer = setTimeout(function() {
+                showEndOverlay(true);
+            }, LOGO_APPEARANCE_MS);
+        }
+
+        // Sync timer when user clicks Play inside the Google Drive iframe or interacts with the player
+        window.addEventListener('blur', function() {
+            if (!playbackTimerStarted && document.activeElement === holidayVideoIframe) {
+                playbackTimerStarted = true;
+                scheduleLogoTriggerOverlay();
+            }
+        });
+        videoWrapper.addEventListener('pointerdown', function onFirstInteract() {
+            playbackTimerStarted = true;
+            scheduleLogoTriggerOverlay();
+            videoWrapper.removeEventListener('pointerdown', onFirstInteract);
+        });
+        window.addEventListener('load', scheduleLogoTriggerOverlay);
+
+        // 5. Universal Clipboard & Native Share Helpers (iOS Safari, Android, Desktop compatible)
+        var feedbackTimer = null;
+
+        function showCopyFeedback(label) {
+            var message = label + ' copied to clipboard!';
+
+            // Update modal toast if modal is open
+            var feedbackBox = document.getElementById('copy-feedback');
+            var feedbackMsg = document.getElementById('copy-feedback-msg');
+            if (feedbackBox && feedbackMsg) {
+                feedbackMsg.textContent = message;
+                feedbackBox.classList.remove('hidden');
+                feedbackBox.classList.add('flex');
+            }
+
+            // Update global floating toast so outside buttons also confirm copy
+            var globalToast = document.getElementById('global-toast');
+            var globalToastMsg = document.getElementById('global-toast-msg');
+            if (globalToast && globalToastMsg) {
+                globalToastMsg.textContent = message;
+                globalToast.classList.remove('hidden');
+                globalToast.classList.add('inline-flex');
+            }
+
+            if (feedbackTimer) clearTimeout(feedbackTimer);
+            feedbackTimer = setTimeout(function() {
+                if (feedbackBox) {
+                    feedbackBox.classList.add('hidden');
+                    feedbackBox.classList.remove('flex');
+                }
+                if (globalToast) {
+                    globalToast.classList.add('hidden');
+                    globalToast.classList.remove('inline-flex');
+                }
+            }, 3000);
+        }
+
+        function copyRawString(textToCopy, label) {
+            if (!textToCopy) return;
+
+            function fallbackCopy(str) {
+                var tempInput = document.createElement('textarea');
+                tempInput.value = str;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'fixed';
+                tempInput.style.top = '0';
+                tempInput.style.left = '0';
+                tempInput.style.opacity = '0';
+                tempInput.style.fontSize = '16px'; // Prevents iOS Safari auto-zoom
+                document.body.appendChild(tempInput);
+
+                if (navigator.userAgent.match(/ipad|ipod|iphone/i)) {
+                    var range = document.createRange();
+                    range.selectNodeContents(tempInput);
+                    var selection = window.getSelection();
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                    tempInput.setSelectionRange(0, 999999);
+                } else {
+                    tempInput.select();
+                }
+
+                try {
+                    document.execCommand('copy');
+                } catch (err) {
+                    console.error('Fallback copy failed:', err);
+                }
+                document.body.removeChild(tempInput);
+                showCopyFeedback(label);
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy).then(function() {
+                    showCopyFeedback(label);
+                }).catch(function() {
+                    fallbackCopy(textToCopy);
+                });
+            } else {
+                fallbackCopy(textToCopy);
+            }
+        }
+
+        function copyText(elementId, label) {
+            var el = document.getElementById(elementId);
+            if (!el) return;
+            var text = (el.innerText || el.textContent || '').trim();
+            copyRawString(text, label);
+        }
+
+        function copyAllDetails() {
+            var allDetails = [
+                'Bank: EastWest Bank (Tabunok Branch, Cebu, Philippines)',
+                'Account Name: Adventist Academy-Cebu, Inc.',
+                'Account Number: 200061497632',
+                'SWIFT / BIC: EWBCPHMM'
+            ].join('\n');
+            copyRawString(allDetails, 'All EastWest Bank details');
+        }
+
+        function shareHolidayPage() {
+            var shareData = {
+                title: "Season's Greetings | Harmonic Youth - Adventist Academy-Cebu",
+                text: "Watch Harmonic Youth, the Official Singing Group of Adventist Academy-Cebu, perform their Season's Greetings and share the gift of love & education!",
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData).catch(function() {
+                    // User cancelled share sheet
+                });
+            } else {
+                copyRawString(window.location.href, 'Greeting page link');
+            }
+        }
+    </script>
+</body>
+</html>
